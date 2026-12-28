@@ -1,2 +1,172 @@
-# cyclistic-bikeshare-case-study
-r, data-analysis, case-study, bike-share
+# Cyclistic Bike-Share Case Study: How Do Members and Casual Riders Use Bikes Differently?
+
+A capstone-style analysis of one full year (2024) of Cyclistic trip data, done in **R**. The project follows the six-step data analysis process: **Ask, Prepare, Process, Analyze, Share, Act**.
+
+> Cyclistic is a fictional company. The trip data is real public data from Divvy (Chicago), provided by Motivate International Inc. under its [data license](https://divvybikes.com/data-license-agreement).
+
+---
+
+## Table of contents
+
+1. [Scenario](#scenario)
+2. [Ask: business task](#ask-business-task)
+3. [Prepare: data sources](#prepare-data-sources)
+4. [Process: cleaning and transformation](#process-cleaning-and-transformation)
+5. [Analyze: approach](#analyze-approach)
+6. [Share: visualizations and key findings](#share-visualizations-and-key-findings)
+7. [Act: recommendations](#act-recommendations)
+8. [Repository structure](#repository-structure)
+9. [How to run](#how-to-run)
+10. [Tools](#tools)
+
+---
+
+## Scenario
+
+I am a junior data analyst on the marketing analytics team at Cyclistic, a bike-share company in Chicago. Cyclistic launched in 2016 and now runs a fleet of 5,824 geotracked bikes across 692 stations. Bikes can be unlocked at one station and returned to any other.
+
+Cyclistic has three pricing plans:
+
+- **Casual riders** buy single-ride or full-day passes.
+- **Annual members** buy an annual membership.
+
+Finance has found that annual members are much more profitable than casual riders. Lily Moreno, the director of marketing, believes future growth depends on **converting casual riders into annual members**. Casual riders already know the program and have chosen it for their trips, so they are a better target than all-new customers.
+
+The Cyclistic executive team must approve any recommendation, so findings need to be backed by data and clear visualizations.
+
+## Ask: business task
+
+Three questions guide the marketing program:
+
+1. How do annual members and casual riders use Cyclistic bikes differently?
+2. Why would casual riders buy annual memberships?
+3. How can Cyclistic use digital media to influence casual riders to become members?
+
+**This project answers question 1.**
+
+**Business task:** Identify how annual members and casual riders differ in their use of Cyclistic bikes, using 2024 trip data, so the marketing team can design strategies to convert casual riders into members.
+
+**Stakeholders:**
+
+- Lily Moreno, director of marketing
+- Cyclistic marketing analytics team
+- Cyclistic executive team (final approval)
+
+## Prepare: data sources
+
+- **Source:** Cyclistic (Divvy) historical trip data, published by Motivate International Inc. at <https://divvy-tripdata.s3.amazonaws.com/index.html>.
+- **Period:** January to December 2024, twelve monthly files.
+- **Format:** one CSV per month.
+- **Key fields (expected):** `ride_id`, `rideable_type`, `started_at`, `ended_at`, start and end station names and IDs, start and end coordinates, and `member_casual` (rider type).
+- **Privacy:** the data has no personally identifiable information. It is not possible to link rides to individuals, check where casual riders live, or tell whether they bought multiple single passes.
+- **Credibility (ROCCC):** the data is first-party, public and comprehensive for the period. Known limits are listed in the cleaning section below.
+
+> Raw data files are not stored in this repository because of their size. See [How to run](#how-to-run) for where to download them.
+
+## Process: cleaning and transformation
+
+Done in R. Steps (update this list to match the final script):
+
+1. Import the 12 monthly CSV files and confirm that column names and types match.
+2. Combine them into one data frame for the full year.
+3. Convert `started_at` and `ended_at` to date-time.
+4. Create derived columns:
+   - `ride_length`: `ended_at` minus `started_at`
+   - `day_of_week`: day the ride started
+   - `month`: month the ride started
+   - `hour`: hour the ride started
+5. Remove or flag bad records:
+   - duplicate `ride_id` values
+   - rides with a negative or zero `ride_length`
+   - extreme `ride_length` outliers
+   - rows with missing key fields
+6. Keep station-name gaps documented, because missing stations are common for some bike types.
+7. Verify the clean data with row counts before and after, and a summary of each column.
+
+## Analyze: approach
+
+Descriptive analysis comparing `member_casual` groups:
+
+- Number of rides by rider type
+- Mean, median and max `ride_length` by rider type
+- Rides by day of week and by hour of day
+- Rides by month (seasonality across 2024)
+- Preferred `rideable_type`
+- Popular start stations for casual riders vs. members
+- Weekday vs. weekend patterns
+
+A summary file is exported from R for further use.
+
+## Share: visualizations and key findings
+
+> To be completed after the analysis is run.
+
+| Question | Finding |
+|---|---|
+| Ride volume by rider type | _TBD_ |
+| Average ride length | _TBD_ |
+| Weekday vs. weekend usage | _TBD_ |
+| Seasonality | _TBD_ |
+| Bike type preference | _TBD_ |
+
+Charts are saved in the `visuals/` folder and embedded here:
+
+```
+![Rides by day of week](visuals/rides_by_day.png)
+```
+
+## Act: recommendations
+
+> To be completed after the analysis is run. The business task calls for the top three recommendations to convert casual riders into annual members.
+
+1. _TBD_
+2. _TBD_
+3. _TBD_
+
+**Possible next steps:** extra data such as pricing or rider surveys, to answer why casual riders would buy a membership (question 2).
+
+## Repository structure
+
+```
+.
+├── README.md
+├── data/               # monthly CSVs (not committed if large) or links to them
+├── scripts/            # R scripts for cleaning and analysis
+├── visuals/            # exported charts
+└── output/             # summary files exported from R
+```
+
+Adjust to match the actual repo.
+
+## How to run
+
+1. Install R (4.x) and, optionally, RStudio or VS Code with the R extension.
+2. Download the 12 monthly 2024 trip data files from <https://divvy-tripdata.s3.amazonaws.com/index.html> and place them in `data/`.
+3. Install the packages:
+
+   ```r
+   install.packages(c("tidyverse", "lubridate", "janitor"))
+   ```
+
+4. Run the analysis script. From a local clone:
+
+   ```r
+   source("scripts/analysis.R")
+   ```
+
+   Or straight from GitHub:
+
+   ```r
+   source("https://raw.githubusercontent.com/<owner>/<repo>/<branch>/scripts/analysis.R")
+   ```
+
+Update the file paths in the script to match where your data is stored.
+
+## Tools
+
+- **R**: `tidyverse` (`dplyr`, `readr`, `ggplot2`), `lubridate`, `janitor`
+- **Git and GitHub**: version control and sharing
+
+## Author
+
+Prepared as a portfolio case study following the Ask, Prepare, Process, Analyze, Share, Act framework.
