@@ -100,14 +100,16 @@ Summary tables are exported from R to `output/` for further use.
 ## Share: visualizations and key findings
 
 > To be completed after the analysis is run.
+| 2024 measures | Casual riders | Memebers |
+| Rides | 2.08 million (36%) | 3.64 million (64%) |
+| Average ride length | 21.6 / 12.4 min | 12.4 / 8.8 min |
+| Weekend share of rides | 38% | 24% |
+| Busiest day | Saturday | Wednesdy |
+| September rides compared with January | about 14 times | about 4 times |
 
-| Question | Finding |
-| --- | --- |
-| Ride volume by rider type | _TBD_ |
-| Average ride length | _TBD_ |
-| Weekday vs. weekend usage | _TBD_ |
-| Seasonality | _TBD_ |
-| Bike type preference | _TBD_ |
+- Time of day: on weekdays, members peak sharply at 8 am and 5 pm. Casual riders also peak at 5 pm, but have only a small morning bump. On weekends both groups ride mostly around midday and afternoon.
+- Ride length: casual rides are longer every day of the week, especially at weekends (about 25 minutes). Member rides stay between about 12 and 14 minutes.
+- Bike type: this barely separates the groups, as about half of each group's rides are electric. Casual riders do keep classic bikes much longer (29 minutes against 13).
 
 Charts are saved in the `visuals/` folder and embedded here:
 
