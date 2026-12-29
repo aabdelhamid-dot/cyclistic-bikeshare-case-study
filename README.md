@@ -57,7 +57,7 @@ Three questions guide the marketing program:
 - **Source:** Cyclistic (Divvy) historical trip data, published by Motivate International Inc. at <https://divvy-tripdata.s3.amazonaws.com/index.html>.
 - **Period:** January to December 2024, twelve monthly files.
 - **Format:** one CSV per month.
-- **Key fields (expected):** `ride_id`, `rideable_type`, `started_at`, `ended_at`, start and end station names and IDs, start and end coordinates, and `member_casual` (rider type).
+- **Key fields:** `ride_id`, `rideable_type`, `started_at`, `ended_at`, start and end station names and IDs, start and end coordinates, and `member_casual` (rider type).
 - **Privacy:** the data has no personally identifiable information. It is not possible to link rides to individuals, check where casual riders live, or tell whether they bought multiple single passes.
 - **Credibility (ROCCC):** the data is first-party, public and comprehensive for the period. Known limits are listed in the cleaning section below.
 
@@ -65,23 +65,23 @@ Three questions guide the marketing program:
 
 ## Process: cleaning and transformation
 
-Done in R. Steps (update this list to match the final script):
+Done in R, in [r_script.R](r_script.R):
 
-1. Import the 12 monthly CSV files and confirm that column names and types match.
+1. Download the 12 monthly files and import the columns needed for the analysis, with fixed column types.
 2. Combine them into one data frame for the full year.
-3. Convert `started_at` and `ended_at` to date-time.
-4. Create derived columns:
-   - `ride_length`: `ended_at` minus `started_at`
+3. Read `started_at` and `ended_at` as date-times.
+4. Remove bad records:
+   - duplicate `ride_id` values
+   - rows missing `started_at`, `ended_at` or `member_casual`
+   - rides shorter than 1 minute or longer than 24 hours
+5. Create derived columns:
+   - `ride_length_min`: `ended_at` minus `started_at`, in minutes
    - `day_of_week`: day the ride started
    - `month`: month the ride started
    - `hour`: hour the ride started
-5. Remove or flag bad records:
-   - duplicate `ride_id` values
-   - rides with a negative or zero `ride_length`
-   - extreme `ride_length` outliers
-   - rows with missing key fields
-6. Keep station-name gaps documented, because missing stations are common for some bike types.
-7. Verify the clean data with row counts before and after, and a summary of each column.
+   - `is_weekend`: whether the ride started on a Saturday or Sunday
+6. Keep rides with missing station names, which are excluded only from the station ranking.
+7. Verify the clean data and log row counts before and after in `output/cleaning_log.csv`.
 
 ## Analyze: approach
 
@@ -92,17 +92,17 @@ Descriptive analysis comparing `member_casual` groups:
 - Rides by day of week and by hour of day
 - Rides by month (seasonality across 2024)
 - Preferred `rideable_type`
-- Popular start stations for casual riders vs. members
+- Most popular start stations for casual riders
 - Weekday vs. weekend patterns
 
-A summary file is exported from R for further use.
+Summary tables are exported from R to `output/` for further use.
 
 ## Share: visualizations and key findings
 
 > To be completed after the analysis is run.
 
 | Question | Finding |
-|---|---|
+| --- | --- |
 | Ride volume by rider type | _TBD_ |
 | Average ride length | _TBD_ |
 | Weekday vs. weekend usage | _TBD_ |
@@ -111,9 +111,7 @@ A summary file is exported from R for further use.
 
 Charts are saved in the `visuals/` folder and embedded here:
 
-```
 ![Rides by day of week](visuals/rides_by_day.png)
-```
 
 ## Act: recommendations
 
@@ -127,44 +125,35 @@ Charts are saved in the `visuals/` folder and embedded here:
 
 ## Repository structure
 
-```
+```text
 .
 ├── README.md
-├── data/               # monthly CSVs (not committed if large) or links to them
-├── scripts/            # R scripts for cleaning and analysis
-├── visuals/            # exported charts
-└── output/             # summary files exported from R
+├── r_script.R          # full analysis: download, clean, analyze, chart, export
+├── data/               # monthly 2024 CSVs, downloaded by the script (not committed)
+├── visuals/            # exported charts (PNG)
+└── output/             # summary tables exported from R (CSV)
 ```
-
-Adjust to match the actual repo.
 
 ## How to run
 
 1. Install R (4.x) and, optionally, RStudio or VS Code with the R extension.
-2. Download the 12 monthly 2024 trip data files from <https://divvy-tripdata.s3.amazonaws.com/index.html> and place them in `data/`.
-3. Install the packages:
+2. Run the analysis script. It installs any missing packages (`tidyverse`, `lubridate`, `scales`) and downloads the 2024 data into `data/`. From a local clone:
 
    ```r
-   install.packages(c("tidyverse", "lubridate", "janitor"))
-   ```
-
-4. Run the analysis script. From a local clone:
-
-   ```r
-   source("scripts/analysis.R")
+   source("r_script.R")
    ```
 
    Or straight from GitHub:
 
    ```r
-   source("https://raw.githubusercontent.com/<owner>/<repo>/<branch>/scripts/analysis.R")
+   source("https://raw.githubusercontent.com/aabdelhamid-dot/cyclistic-bikeshare-case-study/main/r_script.R")
    ```
 
-Update the file paths in the script to match where your data is stored.
+The script creates `data/`, `output/` and `visuals/` in the current working directory (check it with `getwd()`).
 
 ## Tools
 
-- **R**: `tidyverse` (`dplyr`, `readr`, `ggplot2`), `lubridate`, `janitor`
+- **R**: `tidyverse` (`dplyr`, `readr`, `ggplot2`), `lubridate`, `scales`
 - **Git and GitHub**: version control and sharing
 
 ## Author
