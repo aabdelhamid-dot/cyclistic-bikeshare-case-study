@@ -99,12 +99,12 @@ Summary tables are exported from R to `output/` for further use.
 
 ## Share: visualizations and key findings
 
-> To be completed after the analysis is run.
-| 2024 measures | Casual riders | Memebers |
+| 2024 measure | Casual riders | Members |
+| --- | --- | --- |
 | Rides | 2.08 million (36%) | 3.64 million (64%) |
-| Average ride length | 21.6 / 12.4 min | 12.4 / 8.8 min |
+| Average / median ride length | 21.6 / 12.4 min | 12.4 / 8.8 min |
 | Weekend share of rides | 38% | 24% |
-| Busiest day | Saturday | Wednesdy |
+| Busiest day | Saturday | Wednesday |
 | September rides compared with January | about 14 times | about 4 times |
 
 - Time of day: on weekdays, members peak sharply at 8 am and 5 pm. Casual riders also peak at 5 pm, but have only a small morning bump. On weekends both groups ride mostly around midday and afternoon.
