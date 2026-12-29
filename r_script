@@ -1,0 +1,18 @@
+library(tidyverse)
+
+dir.create("data", showWarnings = FALSE)
+
+months <- sprintf("2024%02d", 1:12)
+base_url <- "https://divvy-tripdata.s3.amazonaws.com/"
+
+for (m in months) {
+  zip_file <- file.path("data", paste0(m, "-divvy-tripdata.zip"))
+  csv_file <- file.path("data", paste0(m, "-divvy-tripdata.csv"))
+  if (!file.exists(csv_file)) {
+    download.file(paste0(base_url, m, "-divvy-tripdata.zip"), zip_file, mode = "wb")
+    unzip(zip_file, exdir = "data")
+  }
+}
+
+trips <- list.files("data", pattern = "\\.csv$", full.names = TRUE) |>
+  read_csv(id = "source_file")
