@@ -121,11 +121,16 @@ Charts are saved in the `visuals/` folder and embedded here:
 
 ## Act: recommendations
 
-> To be completed after the analysis is run. The business task calls for the top three recommendations to convert casual riders into annual members.
+Top three recommendations to convert casual riders into annual members:
 
-1. _TBD_
-2. _TBD_
-3. _TBD_
+1. **Offer a membership that fits weekend and leisure riding**, such as a weekend or summer-season membership with longer included ride times.
+   - *Finding:* 38% of casual rides are on weekends, against 24% for members, and casual rides average 21.6 minutes against 12.4.
+2. **Time the conversion campaign for spring and early summer.** Start around March or April, so riders can join before the busiest months.
+   - *Finding:* casual rides climb from about 24,000 in January to 334,000 in September.
+3. **Target casual riders where and when they ride.** Use station signage and location-based digital ads at the top casual stations, such as Streeter Dr & Grand Ave, and send a separate commuting message to riders active around 5 pm on weekdays.
+   - *Finding:* the busiest casual start stations are mostly lakefront and visitor spots, and casual riding has a clear weekday 5 pm peak.
+
+These are ideas to test. The data shows how people ride, but not why, what they pay or whether they live locally. Many riders at visitor spots may be tourists, so check pricing and survey casual riders before spending much.
 
 **Possible next steps:** extra data such as pricing or rider surveys, to answer why casual riders would buy a membership (question 2).
 
