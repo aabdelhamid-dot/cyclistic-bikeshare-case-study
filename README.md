@@ -113,7 +113,11 @@ Summary tables are exported from R to `output/` for further use.
 
 Charts are saved in the `visuals/` folder and embedded here:
 
-![Rides by day of week](visuals/rides_by_day.png)
+![Rides by time of day](visuals/rides_by_hour.png)
+
+![Average length of rides by day of week](visuals/avg_length_by_day.png)
+
+![Bikes' type share](visuals/bike_type_share.png)
 
 ## Act: recommendations
 
